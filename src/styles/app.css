@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --nerve-bg: #080a0f;
+  --nerve-surface: rgba(12, 16, 24, 0.78);
+  --nerve-surface-strong: rgba(10, 14, 21, 0.92);
+  --nerve-border: rgba(148, 175, 206, 0.22);
+  --nerve-cyan: #4cf4ff;
+  --nerve-warm: #ffad5c;
+  --nerve-text: #eef3f8;
+  --nerve-muted: #9eb0c4;
+  accent-color: #4cf4ff;
+  scrollbar-color: #455264 #10151f;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--nerve-bg);
+    color: var(--nerve-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.nerve-glass {
+  background-color: var(--nerve-surface);
+  border: 1px solid var(--nerve-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.nerve-glass-strong {
+  background-color: var(--nerve-surface-strong);
+  border: 1px solid rgba(148, 175, 206, 0.28);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
+}
+
+/* Native modal dialog top-layer behavior and scroll isolation */
+dialog.nerve-modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  max-width: min(760px, calc(100vw - 2rem));
+  max-height: min(86svh, calc(100svh - 2rem));
+  width: 100%;
+  overflow: visible;
+}
+
+dialog.nerve-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.nerve-modal::backdrop {
+  background: rgba(4, 7, 12, 0.72);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.nerve-modal[open] {
+    animation: nerve-dialog-in 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .nerve-panel-in {
+    animation: nerve-panel-slide 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .nerve-drawer-in {
+    animation: nerve-drawer-slide 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@keyframes nerve-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nerve-panel-slide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nerve-drawer-slide {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Accessible high-contrast focus ring */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--nerve-cyan);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .nerve-glass,
+  .nerve-glass-strong {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
